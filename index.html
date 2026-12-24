@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="es-CR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Restaurante Caribbean Guadalupe | Comida caribeña en San José</title>
+  <meta name="description" content="Rice and beans, pargo entero, rondón y patty en Guadalupe desde 2014. Abierto todos los días de 8 am a 11 pm. Reservas y express por WhatsApp.">
+  <!-- Vista previa para el cliente: quitar esta línea al publicar en el dominio final -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#D63B25">
+  <link rel="icon" href="./favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CR">
+  <meta property="og:title" content="Restaurante Caribbean Guadalupe">
+  <meta property="og:description" content="Donde se come la mejor comida caribeña de Costa Rica.">
+  <!-- Cambiar el dominio si el sitio se publica en otra dirección -->
+  <meta property="og:image" content="https://jcanalyticscr.github.io/restaurante-caribbean/img/compartir.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asap:wdth,wght@75..125,400..900&display=swap">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Restaurante Caribbean Guadalupe",
+    "servesCuisine": "Caribeña",
+    "telephone": "+506 4033-6977",
+    "foundingDate": "2014",
+    "address": { "@type": "PostalAddress", "streetAddress": "Frente al costado norte del Centro Comercial Guadalupe", "addressLocality": "Guadalupe", "addressRegion": "San José", "addressCountry": "CR" },
+    "openingHours": "Mo-Su 08:00-23:00",
+    "acceptsReservations": true
+  }
+  </script>
+  <script type="module" crossorigin src="./assets/index-C8xbxaAv.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-epmc5Bh1.css">
+</head>
+<body>
+  <header class="barra">
+    <a href="#inicio" class="barra__logo" aria-label="Restaurante Caribbean, inicio"><img src="./img/logo-caribbean.webp" width="1185" height="668" alt="Restaurante Caribbean Guadalupe"></a>
+    <nav aria-label="Principal">
+      <a class="solo-pc" href="#platos">Platos</a>
+      <a href="#menu">Menú</a>
+      <a class="solo-pc" href="#visitanos">Visitanos</a>
+      <a class="boton boton--amarillo boton--chico" href="https://wa.me/50671517588">Escribinos</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="heroe">
+      <!-- La foto se ve mientras carga el 3D y queda como respaldo si no hay WebGL -->
+      <img class="heroe__foto" src="./img/hero-mesa-caribena.webp" alt="Mesa con rice and beans con pollo, patty, plátano maduro y fresco natural">
+      <canvas id="isla" class="heroe__isla" role="img" aria-label="Isla en 3D servida en un plato: palmera, cerro de rice and beans, pargo, patacones, limón, pipa, chile panameño y una casita limonense. La palabra Caribbean flota en el mar."></canvas>
+      <div class="heroe__texto">
+        <h1 data-letras>Donde se come la mejor comida caribeña de Costa Rica</h1>
+        <p>En Guadalupe desde 2014. Abrimos todos los días, de 8&nbsp;am a 11&nbsp;pm.</p>
+        <div class="botones">
+          <a class="boton boton--amarillo" href="https://wa.me/50671517588?text=Hola%2C%20quiero%20reservar%20una%20mesa.">Reservar por WhatsApp</a>
+          <a class="boton boton--blanco" href="#menu">Ver el menú</a>
+        </div>
+      </div>
+      <div class="heroe__hueco" aria-hidden="true"></div>
+      <div class="heroe__pie" id="controles" hidden>
+        <p>Arrastrá para girar la isla.<span class="solo-pc"> Las letras brincan si las tocás.</span></p>
+        <button type="button" class="boton boton--blanco boton--chico" id="pausa">Pausar</button>
+      </div>
+    </section>
+
+    <section id="platos" class="seccion seccion--celeste">
+      <div class="ancho fila fila--centro">
+        <div class="platos__mesa">
+          <div class="mesa" id="mesa">
+            <div class="mesa__base" data-base>
+              <div class="mesa__lente" aria-hidden="true"><div class="mesa__disco" id="disco">
+                <div class="mesa__tapa" data-tapa><svg viewBox="0 0 400 400"><g fill="none" stroke="#F58A33" stroke-width="5"><circle cx="200" cy="200" r="60"/><path d="M200 0V140M200 260V400M0 200H140M260 200H400"/></g></svg></div>
+              </div></div>
+          <div class="mesa__plato" data-plato><span class="mesa__sombra" aria-hidden="true"></span><img src="./img/plato-rice-and-beans-pollo.webp" alt="Rice and beans con pollo, patacones y ensalada" draggable="false"></div>
+          <div class="mesa__plato" data-plato><span class="mesa__sombra" aria-hidden="true"></span><img src="./img/plato-pargo-entero.webp" alt="Pargo entero con patacones, rice and beans y ensalada" draggable="false"></div>
+          <div class="mesa__plato" data-plato><span class="mesa__sombra" aria-hidden="true"></span><img src="./img/plato-ceviche.webp" alt="Ceviche con aguacate y galletas" draggable="false"></div>
+          <div class="mesa__plato" data-plato><span class="mesa__sombra" aria-hidden="true"></span><img src="./img/plato-patty-y-plantintan.webp" alt="Un patty y un plantintán en un plato blanco" draggable="false"></div>
+            </div>
+          </div>
+        </div>
+        <div class="platos__lista">
+          <h2 data-letras>Girá la mesa y escogé</h2>
+          <ul>
+          <li><button type="button" class="opcion" data-escoger="0" aria-pressed="true">
+            <span><strong>Rice and beans con pollo</strong><small>De los favoritos de quienes nos visitan</small></span><span class="opcion__precio">₡4.950</span>
+          </button></li>
+          <li><button type="button" class="opcion" data-escoger="1" aria-pressed="false">
+            <span><strong>Pargo entero</strong><small>Con rice and beans y patacones</small></span><span class="opcion__precio">₡7.600</span>
+          </button></li>
+          <li><button type="button" class="opcion" data-escoger="2" aria-pressed="false">
+            <span><strong>Ceviche</strong><small>Pequeño; el grande, a ₡4.900</small></span><span class="opcion__precio">₡2.650</span>
+          </button></li>
+          <li><button type="button" class="opcion" data-escoger="3" aria-pressed="false">
+            <span><strong>Patty y plantintán</strong><small>Precio de cada uno</small></span><span class="opcion__precio">₡950</span>
+          </button></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="ejecutivo" class="seccion">
+      <div class="ancho fila">
+        <div class="ejecutivo__intro"><h2 data-letras>Menú ejecutivo, de lunes a viernes</h2><p>De 11&nbsp;am a 4&nbsp;pm. Incluye entrada y refresco natural.</p></div>
+        <ul class="ejecutivo__lista">
+          <li><div><h3>Rice and beans</h3><p>Con pollo, carne, pescado o chuleta.</p></div><span class="ejecutivo__precio">₡3.850</span></li>
+          <li><div><h3>Casado</h3><p>Con pollo, carne, pescado o chuleta.</p></div><span class="ejecutivo__precio">₡3.750</span></li>
+          <li><div><h3>Casado especial</h3><p>Con bisteck, rabo, costilla, chuleta ahumada o chicharrón.</p></div><span class="ejecutivo__precio">₡4.750</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="sabado" class="sabado">
+      <img src="./img/sabado-pescado-entero.webp" loading="lazy" alt="Pescado entero con rice and beans, sopita de mondongo y aguazapo">
+      <div class="sabado__texto">
+        <h2 data-letras>El sábado, la sopita va por la casa</h2>
+        <p>Pedí rice and beans con pescado entero y te regalamos una sopita de mondongo y un vaso de aguazapo. Válido solo en el restaurante.</p>
+        <a class="boton boton--cafe" href="https://wa.me/50671517588?text=Hola%2C%20quiero%20reservar%20para%20el%20s%C3%A1bado.">Reservar para el sábado</a>
+      </div>
+    </section>
+
+    <section id="noche" class="seccion seccion--noche">
+      <div class="ancho noche">
+        <div class="noche__intro"><h2 data-letras>De noche, combos con copa de sangría</h2><p>Cerramos a las 11&nbsp;pm. Ponemos el fútbol en las pantallas y hay música en vivo en fechas especiales.</p></div>
+        <div class="noche__combos">
+          <div><p class="noche__precio">₡7.250</p><p>Pollo en salsa de hongos, a la plancha o en salsa caribeña.</p></div>
+          <div><p class="noche__precio">₡9.750</p><p>Corvina en salsa de hongos, a la plancha o en salsa caribeña; salmón, camarón jumbo, lomito caribeño, churrasco, arroz Caribbean o arroz con camarón jumbo.</p></div>
+        </div>
+        <p class="noche__nota">Cada combo trae arroz blanco o rice and beans con ensalada; cevichito, sopita de mondongo o mini rondón; y la copa de sangría.</p>
+      </div>
+    </section>
+
+    <section id="menu" class="seccion">
+      <div class="ancho">
+        <div class="menu__intro"><h2 data-letras>El menú completo</h2><p>Los precios no incluyen el 13&nbsp;% de impuesto ni el 10&nbsp;% de servicio.</p></div>
+        <div class="menu__columnas">
+        <div class="categoria es-abierta">
+          <h3><span class="categoria__titulo">Rice and beans</span><button type="button" class="categoria__boton" aria-expanded="true" aria-controls="cat-0">Rice and beans<span class="categoria__signo" aria-hidden="true"></span></button></h3>
+          <div class="categoria__lista" id="cat-0">
+            <ul><li><span>Con pollo (cadera y muslo)</span><b>₡4.950</b></li><li><span>Con pechuga</span><b>₡5.650</b></li><li><span>Con filet de pollo</span><b>₡5.650</b></li><li><span>Vegetariano</span><b>₡4.650</b></li><li><span>Con pollo jumbo</span><b>₡7.450</b></li><li><span>Con camarones jumbo</span><b>₡9.150</b></li><li><span>Con camarones pequeños</span><b>₡6.100</b></li><li><span>Con pargo entero</span><b>₡7.600</b></li><li><span>Con macarela</span><b>₡5.650</b></li><li><span>Con corvineta</span><b>₡5.650</b></li><li><span>Con corvina</span><b>₡6.950</b></li><li><span>Con salmón</span><b>₡7.850</b></li><li><span>Con bisteck o carne en salsa</span><b>₡5.650</b></li><li><span>Con rabo</span><b>₡5.650</b></li><li><span>Con chuleta</span><b>₡5.650</b></li><li><span>Con chuleta ahumada</span><b>₡5.600</b></li><li><span>Con fajitas mixtas</span><b>₡5.900</b></li><li><span>Con lengua</span><b>₡5.650</b></li><li><span>Con costilla</span><b>₡5.650</b></li><li><span>Con churrasco</span><b>₡7.950</b></li><li><span>Con lomito</span><b>₡7.950</b></li></ul>
+          </div>
+        </div>
+        <div class="categoria">
+          <h3><span class="categoria__titulo">Mariscos</span><button type="button" class="categoria__boton" aria-expanded="false" aria-controls="cat-1">Mariscos<span class="categoria__signo" aria-hidden="true"></span></button></h3>
+          <div class="categoria__lista" id="cat-1">
+            <ul><li><span>Camarón jumbo al gusto</span><b>₡9.150</b></li><li><span>Filet de corvina al gusto</span><b>₡6.950</b></li><li><span>Filet de corvina en salsa de hongos</span><b>₡6.950</b></li><li><span>Filet Caribbean</span><b>₡6.950</b></li><li><span>Corvineta al gusto</span><b>₡7.150</b></li><li><span>Pargo con papas fritas y ensalada</span><b>₡7.000</b></li><li><span>Pargo entero con rice and beans y patacones</span><b>₡7.600</b></li><li><span>Pargo entero con rice and beans y camarón</span><b>₡12.150</b></li><li><span>Pargo en salsa de mariscos</span><b>₡9.150</b></li><li><span>Langosta al gusto</span><b>₡15.150</b></li><li><span>Paella</span><b>₡6.750</b></li><li><span>Mariscada</span><b>₡6.750</b></li></ul>
+          </div>
+        </div>
+        <div class="categoria">
+          <h3><span class="categoria__titulo">Especialidades</span><button type="button" class="categoria__boton" aria-expanded="false" aria-controls="cat-2">Especialidades<span class="categoria__signo" aria-hidden="true"></span></button></h3>
+          <div class="categoria__lista" id="cat-2">
+            <p>El Combo Caribbean es rice and beans con pollo, carne, pescado o chuleta, plátano maduro y ensalada, con sopa de mondongo, mini rondón o ceviche a escoger.</p>
+            <ul><li><span>Combo Caribbean</span><b>₡4.950</b></li><li><span>Surtido Caribbean para dos personas</span><b>₡13.150</b></li><li><span>Chifrijo Caribbean</span><b>₡5.300</b></li><li><span>Casado bochinche</span><b>₡5.850</b></li><li><span>Surtido para dos personas</span><b>₡5.000</b></li><li><span>Surtido para cuatro personas</span><b>₡10.000</b></li></ul>
+          </div>
+        </div>
+        <div class="categoria">
+          <h3><span class="categoria__titulo">Entradas</span><button type="button" class="categoria__boton" aria-expanded="false" aria-controls="cat-3">Entradas<span class="categoria__signo" aria-hidden="true"></span></button></h3>
+          <div class="categoria__lista" id="cat-3">
+            <ul><li><span>Ceviche grande</span><b>₡4.900</b></li><li><span>Ceviche pequeño</span><b>₡2.650</b></li><li><span>Ceviche mixto grande</span><b>₡6.100</b></li><li><span>Ceviche mixto pequeño</span><b>₡3.400</b></li><li><span>Ceviche de camarón</span><b>₡6.400</b></li><li><span>Coctel de camarón jumbo</span><b>₡8.150</b></li><li><span>Sopita de mondongo</span><b>₡1.950</b></li><li><span>Sopita de pollo pequeña</span><b>₡1.950</b></li><li><span>Mini rondón</span><b>₡2.650</b></li><li><span>Patacones con frijoles</span><b>₡2.900</b></li><li><span>Patacones con guacamole</span><b>₡3.400</b></li><li><span>Media orden de patacones</span><b>₡1.650</b></li><li><span>Orden de frijoles</span><b>₡1.400</b></li><li><span>Orden de guacamole</span><b>₡1.650</b></li><li><span>Media orden de patacones con guacamole</span><b>₡1.950</b></li><li><span>Orden de aros de cebolla</span><b>₡2.850</b></li><li><span>Orden de palitos de yuca</span><b>₡2.000</b></li><li><span>Orden de palitos de queso</span><b>₡2.850</b></li></ul>
+          </div>
+        </div>
+        <div class="categoria">
+          <h3><span class="categoria__titulo">Sopas</span><button type="button" class="categoria__boton" aria-expanded="false" aria-controls="cat-4">Sopas<span class="categoria__signo" aria-hidden="true"></span></button></h3>
+          <div class="categoria__lista" id="cat-4">
+            <ul><li><span>Rondón</span><b>₡5.100</b></li><li><span>Sopa de mondongo</span><b>₡4.100</b></li><li><span>Sopa de pollo</span><b>₡3.650</b></li><li><span>Sopa de mariscos en agua</span><b>₡4.750</b></li><li><span>Sopa de mariscos en leche</span><b>₡5.100</b></li></ul>
+          </div>
+        </div>
+        <div class="categoria">
+          <h3><span class="categoria__titulo">Carnes</span><button type="button" class="categoria__boton" aria-expanded="false" aria-controls="cat-5">Carnes<span class="categoria__signo" aria-hidden="true"></span></button></h3>
+          <div class="categoria__lista" id="cat-5">
+            <ul><li><span>Lomito caribeño</span><b>₡7.200</b></li><li><span>Bisteck encebollado con papas o patacones</span><b>₡5.350</b></li><li><span>Bisteck a la caribeña</span><b>₡5.350</b></li><li><span>Churrasco caribeño</span><b>₡7.200</b></li><li><span>Chuleta encebollada con patacones</span><b>₡5.100</b></li><li><span>Chuleta en salsa caribeña con patacones</span><b>₡5.350</b></li><li><span>Hamburguesa caribeña</span><b>₡4.650</b></li></ul>
+          </div>
+        </div>
+        <div class="categoria">
+          <h3><span class="categoria__titulo">Pollo</span><button type="button" class="categoria__boton" aria-expanded="false" aria-controls="cat-6">Pollo<span class="categoria__signo" aria-hidden="true"></span></button></h3>
+          <div class="categoria__lista" id="cat-6">
+            <ul><li><span>Pollo a la plancha</span><b>₡4.550</b></li><li><span>Pollo en salsa caribeña</span><b>₡5.100</b></li><li><span>Pollo al curry</span><b>₡5.100</b></li><li><span>Pollo a la milanesa</span><b>₡4.900</b></li><li><span>Fajitas de pollo</span><b>₡4.900</b></li><li><span>Fajitas de pollo en salsa caribeña</span><b>₡5.100</b></li></ul>
+          </div>
+        </div>
+        <div class="categoria">
+          <h3><span class="categoria__titulo">Arroces</span><button type="button" class="categoria__boton" aria-expanded="false" aria-controls="cat-7">Arroces<span class="categoria__signo" aria-hidden="true"></span></button></h3>
+          <div class="categoria__lista" id="cat-7">
+            <p>Dos precios según el tamaño. Consultanos al pedir.</p>
+            <ul><li><span>Arroz Caribbean</span><b>₡4.350 / ₡6.950</b></li><li><span>Arroz con pollo</span><b>₡3.650 / ₡4.650</b></li><li><span>Arroz con camarones</span><b>₡4.350 / ₡5.850</b></li><li><span>Arroz con camarón jumbo</span><b>₡9.150</b></li><li><span>Arroz con mariscos</span><b>₡4.350 / ₡6.950</b></li><li><span>Arroz con atún</span><b>₡3.650 / ₡4.650</b></li><li><span>Arroz con calamares</span><b>₡6.400</b></li></ul>
+          </div>
+        </div>
+        <div class="categoria">
+          <h3><span class="categoria__titulo">Pastas</span><button type="button" class="categoria__boton" aria-expanded="false" aria-controls="cat-8">Pastas<span class="categoria__signo" aria-hidden="true"></span></button></h3>
+          <div class="categoria__lista" id="cat-8">
+            <ul><li><span>Spaguetti Caribbean</span><b>₡6.100</b></li><li><span>Spaguetti a la boloñesa</span><b>₡4.900</b></li><li><span>Spaguetti con pollo</span><b>₡4.900</b></li><li><span>Spaguetti con salsa de mariscos</span><b>₡6.900</b></li><li><span>Spaguetti con camarones</span><b>₡6.900</b></li><li><span>Spaguetti con camarón jumbo</span><b>₡9.150</b></li></ul>
+          </div>
+        </div>
+        <div class="categoria">
+          <h3><span class="categoria__titulo">Ensaladas</span><button type="button" class="categoria__boton" aria-expanded="false" aria-controls="cat-9">Ensaladas<span class="categoria__signo" aria-hidden="true"></span></button></h3>
+          <div class="categoria__lista" id="cat-9">
+            <ul><li><span>De aguacate</span><b>₡4.150</b></li><li><span>Mixta</span><b>₡4.900</b></li><li><span>De palmito</span><b>₡4.650</b></li><li><span>De pollo</span><b>₡5.100</b></li></ul>
+          </div>
+        </div>
+        <div class="categoria">
+          <h3><span class="categoria__titulo">Desayunos</span><button type="button" class="categoria__boton" aria-expanded="false" aria-controls="cat-10">Desayunos<span class="categoria__signo" aria-hidden="true"></span></button></h3>
+          <div class="categoria__lista" id="cat-10">
+            <p>Incluyen fresco natural o café.</p>
+            <ul><li><span>Pinto con salchichón y huevo</span><b>₡2.950</b></li><li><span>Pinto con pollo y huevo</span><b>₡3.750</b></li><li><span>Pinto con carne y huevo</span><b>₡3.900</b></li><li><span>Pinto con rabo y huevo</span><b>₡3.900</b></li><li><span>Sándwich de jamón y queso</span><b>₡3.250</b></li><li><span>Sándwich de queso blanco</span><b>₡2.950</b></li><li><span>Sándwich de queso amarillo</span><b>₡2.950</b></li><li><span>Torta de huevo</span><b>₡1.200</b></li></ul>
+          </div>
+        </div>
+        <div class="categoria">
+          <h3><span class="categoria__titulo">Niños</span><button type="button" class="categoria__boton" aria-expanded="false" aria-controls="cat-11">Niños<span class="categoria__signo" aria-hidden="true"></span></button></h3>
+          <div class="categoria__lista" id="cat-11">
+            <ul><li><span>Hamburguesa con papas</span><b>₡2.850</b></li><li><span>Rice and beans con pollo</span><b>₡3.850</b></li><li><span>Arroz con pollo</span><b>₡3.500</b></li><li><span>Deditos de pollo</span><b>₡3.500</b></li><li><span>Deditos de pescado</span><b>₡3.500</b></li><li><span>Deditos de queso</span><b>₡3.200</b></li><li><span>Fajitas de res</span><b>₡3.500</b></li><li><span>Papas fritas</span><b>₡2.000</b></li></ul>
+          </div>
+        </div>
+        <div class="categoria">
+          <h3><span class="categoria__titulo">Postres</span><button type="button" class="categoria__boton" aria-expanded="false" aria-controls="cat-12">Postres<span class="categoria__signo" aria-hidden="true"></span></button></h3>
+          <div class="categoria__lista" id="cat-12">
+            <ul><li><span>Patty</span><b>₡950</b></li><li><span>Plantintán</span><b>₡950</b></li><li><span>Flan de coco</span><b>₡1.800</b></li><li><span>Copa de helados</span><b>₡1.800</b></li><li><span>Mini ensalada de frutas</span><b>₡1.800</b></li><li><span>Arroz con leche</span><b>₡1.800</b></li><li><span>Queque de zanahoria</span><b>₡1.800</b></li><li><span>Queque de zanahoria con helado</span><b>₡2.500</b></li></ul>
+          </div>
+        </div>
+        <div class="categoria">
+          <h3><span class="categoria__titulo">Bebidas naturales</span><button type="button" class="categoria__boton" aria-expanded="false" aria-controls="cat-13">Bebidas naturales<span class="categoria__signo" aria-hidden="true"></span></button></h3>
+          <div class="categoria__lista" id="cat-13">
+            <p>Hiel (agua de sapo), limonada con hierbabuena, sandía, fresa, piña, ponche de frutas, tamarindo, guanábana, maracuyá, mango, cas, mora, zanahoria naranja y fresco energético.</p>
+            <ul><li><span>En agua, grande</span><b>₡1.300</b></li><li><span>En agua, pequeño</span><b>₡800</b></li><li><span>En leche, grande</span><b>₡1.600</b></li><li><span>En leche, pequeño</span><b>₡900</b></li></ul>
+          </div>
+        </div>
+        <div class="categoria">
+          <h3><span class="categoria__titulo">Cocteles</span><button type="button" class="categoria__boton" aria-expanded="false" aria-controls="cat-14">Cocteles<span class="categoria__signo" aria-hidden="true"></span></button></h3>
+          <div class="categoria__lista" id="cat-14">
+            <ul><li><span>Piña colada sin licor</span><b>₡2.350</b></li><li><span>Piña colada con licor</span><b>₡3.350</b></li><li><span>Fresa colada</span><b>₡3.350</b></li><li><span>Caipiriña</span><b>₡2.950</b></li><li><span>Margarita</span><b>₡3.350</b></li><li><span>Daiquiri de fresa</span><b>₡3.350</b></li><li><span>Mojito</span><b>₡3.350</b></li><li><span>Pichel de sangría</span><b>₡4.650</b></li></ul>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="visitanos" class="seccion seccion--coral">
+      <div class="ancho fila">
+        <div class="visitanos__intro">
+          <h2 data-letras>Te esperamos en Guadalupe</h2>
+          <p>Frente al costado norte del Centro Comercial Guadalupe, San José. Todos los días, de 8&nbsp;am a 11&nbsp;pm.</p>
+          <div class="botones"><a class="boton boton--amarillo" href="https://wa.me/50671517588">WhatsApp 7151-7588</a><a class="boton boton--blanco" href="tel:+50640336977">Llamar al 4033-6977</a></div>
+        </div>
+        <dl class="visitanos__datos">
+          <div><dt>Servicio express</dt><dd>Por WhatsApp o teléfono, y en DiDi Food, PedidosYa, Rappi y Uber Eats.</dd></div>
+          <div><dt>Catering</dt><dd>Llevamos la comida caribeña a tu actividad.</dd></div>
+          <div><dt>En el salón</dt><dd>Reservaciones, WiFi, pantallas y bar.</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/profile.php?id=100075883276883">Restaurante Caribbean Guadalupe</a></dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie"><p>Restaurante Caribbean Guadalupe, desde 2014</p><p>Elaborado por <b>JC Analytics</b></p></footer>
+</body>
+</html>
