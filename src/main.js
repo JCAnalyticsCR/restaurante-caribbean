@@ -1,0 +1,54 @@
+import { prenderLetras } from './letras.js';
+import { prenderMesa } from './mesa.js';
+import { quieto, alCambiar } from './movimiento.js';
+
+prenderLetras();
+prenderMesa();
+prenderMenu();
+prenderIsla();
+
+// Acordeón del menú (solo se nota en celular)
+function prenderMenu() {
+  const categorias = [...document.querySelectorAll('.categoria')];
+  categorias.forEach((c) => {
+    c.querySelector('.categoria__boton').addEventListener('click', () => {
+      const abrir = !c.classList.contains('es-abierta');
+      categorias.forEach((x) => {
+        const si = x === c && abrir;
+        x.classList.toggle('es-abierta', si);
+        x.querySelector('.categoria__boton').setAttribute('aria-expanded', String(si));
+      });
+    });
+  });
+}
+
+// La isla se descarga aparte: la página ya se lee y se usa mientras llega.
+async function prenderIsla() {
+  const heroe = document.getElementById('inicio');
+  const controles = document.getElementById('controles');
+  const pausa = document.getElementById('pausa');
+  const mostrar = (si) => { heroe.classList.toggle('con-isla', si); controles.hidden = !si; };
+
+  try {
+    const { montar } = await import('./isla/isla.js');
+    const isla = montar(document.getElementById('isla'), {
+      quieto: quieto(),
+      colorAgua: '#25A9E0', // debe ser igual a --celeste para unirse con la sección de abajo
+      alPerder: () => mostrar(false)
+    });
+    if (!isla) return; // sin WebGL queda la foto
+
+    let mueve = !quieto();
+    const mover = (si) => {
+      mueve = si;
+      if (si) isla.reanudar(); else isla.pausar();
+      pausa.textContent = si ? 'Pausar' : 'Animar';
+    };
+    pausa.addEventListener('click', () => mover(!mueve));
+    alCambiar((sinMovimiento) => mover(!sinMovimiento));
+    mover(mueve);
+    mostrar(true);
+  } catch (error) {
+    console.error('No se pudo cargar la isla 3D; queda la foto.', error);
+  }
+}

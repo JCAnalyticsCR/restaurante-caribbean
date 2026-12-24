@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es-CR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Restaurante Caribbean Guadalupe | Comida caribeña en San José</title>
+  <meta name="description" content="Rice and beans, pargo entero, rondón y patty en Guadalupe desde 2014. Abierto todos los días de 8 am a 11 pm. Reservas y express por WhatsApp.">
+  <!-- Vista previa para el cliente: quitar esta línea al publicar en el dominio final -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#D63B25">
+  <link rel="icon" href="/favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CR">
+  <meta property="og:title" content="Restaurante Caribbean Guadalupe">
+  <meta property="og:description" content="Donde se come la mejor comida caribeña de Costa Rica.">
+  <!-- Cambiar el dominio si el sitio se publica en otra dirección -->
+  <meta property="og:image" content="https://jcanalyticscr.github.io/restaurante-caribbean/img/compartir.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asap:wdth,wght@75..125,400..900&display=swap">
+  <link rel="stylesheet" href="/src/estilos.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Restaurante Caribbean Guadalupe",
+    "servesCuisine": "Caribeña",
+    "telephone": "+506 4033-6977",
+    "foundingDate": "2014",
+    "address": { "@type": "PostalAddress", "streetAddress": "Frente al costado norte del Centro Comercial Guadalupe", "addressLocality": "Guadalupe", "addressRegion": "San José", "addressCountry": "CR" },
+    "openingHours": "Mo-Su 08:00-23:00",
+    "acceptsReservations": true
+  }
+  </script>
+</head>
+<body>
+  <header class="barra">
+    <a href="#inicio" class="barra__logo" aria-label="Restaurante Caribbean, inicio"><img src="/img/logo-caribbean.webp" width="1185" height="668" alt="Restaurante Caribbean Guadalupe"></a>
+    <nav aria-label="Principal">
+      <a class="solo-pc" href="#platos">Platos</a>
+      <a href="#menu">Menú</a>
+      <a class="solo-pc" href="#visitanos">Visitanos</a>
+      <a class="boton boton--amarillo boton--chico" href="https://wa.me/50671517588">Escribinos</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="heroe">
+      <!-- La foto se ve mientras carga el 3D y queda como respaldo si no hay WebGL -->
+      <img class="heroe__foto" src="/img/hero-mesa-caribena.webp" alt="Mesa con rice and beans con pollo, patty, plátano maduro y fresco natural">
+      <canvas id="isla" class="heroe__isla" role="img" aria-label="Isla en 3D servida en un plato: palmera, cerro de rice and beans, pargo, patacones, limón, pipa, chile panameño y una casita limonense. La palabra Caribbean flota en el mar."></canvas>
+      <div class="heroe__texto">
+        <h1 data-letras>Donde se come la mejor comida caribeña de Costa Rica</h1>
+        <p>En Guadalupe desde 2014. Abrimos todos los días, de 8&nbsp;am a 11&nbsp;pm.</p>
+        <div class="botones">
+          <a class="boton boton--amarillo" href="https://wa.me/50671517588?text=Hola%2C%20quiero%20reservar%20una%20mesa.">Reservar por WhatsApp</a>
+          <a class="boton boton--blanco" href="#menu">Ver el menú</a>
+        </div>
+      </div>
+      <div class="heroe__hueco" aria-hidden="true"></div>
+      <div class="heroe__pie" id="controles" hidden>
+        <p>Arrastrá para girar la isla.<span class="solo-pc"> Las letras brincan si las tocás.</span></p>
+        <button type="button" class="boton boton--blanco boton--chico" id="pausa">Pausar</button>
+      </div>
+    </section>
+
+    <section id="platos" class="seccion seccion--celeste">
+      <div class="ancho fila fila--centro">
+        <div class="platos__mesa">
+          <div class="mesa" id="mesa">
+            <div class="mesa__base" data-base>
+              <div class="mesa__lente" aria-hidden="true"><div class="mesa__disco" id="disco">
+                <div class="mesa__tapa" data-tapa><svg viewBox="0 0 400 400"><g fill="none" stroke="#F58A33" stroke-width="5"><circle cx="200" cy="200" r="60"/><path d="M200 0V140M200 260V400M0 200H140M260 200H400"/></g></svg></div>
+              </div></div><!--PLATOS-->
+            </div>
+          </div>
+        </div>
+        <div class="platos__lista">
+          <h2 data-letras>Girá la mesa y escogé</h2>
+          <ul><!--LISTA-PLATOS-->
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="ejecutivo" class="seccion">
+      <div class="ancho fila">
+        <div class="ejecutivo__intro"><h2 data-letras>Menú ejecutivo, de lunes a viernes</h2><p>De 11&nbsp;am a 4&nbsp;pm. Incluye entrada y refresco natural.</p></div>
+        <ul class="ejecutivo__lista">
+          <li><div><h3>Rice and beans</h3><p>Con pollo, carne, pescado o chuleta.</p></div><span class="ejecutivo__precio">₡3.850</span></li>
+          <li><div><h3>Casado</h3><p>Con pollo, carne, pescado o chuleta.</p></div><span class="ejecutivo__precio">₡3.750</span></li>
+          <li><div><h3>Casado especial</h3><p>Con bisteck, rabo, costilla, chuleta ahumada o chicharrón.</p></div><span class="ejecutivo__precio">₡4.750</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="sabado" class="sabado">
+      <img src="/img/sabado-pescado-entero.webp" loading="lazy" alt="Pescado entero con rice and beans, sopita de mondongo y aguazapo">
+      <div class="sabado__texto">
+        <h2 data-letras>El sábado, la sopita va por la casa</h2>
+        <p>Pedí rice and beans con pescado entero y te regalamos una sopita de mondongo y un vaso de aguazapo. Válido solo en el restaurante.</p>
+        <a class="boton boton--cafe" href="https://wa.me/50671517588?text=Hola%2C%20quiero%20reservar%20para%20el%20s%C3%A1bado.">Reservar para el sábado</a>
+      </div>
+    </section>
+
+    <section id="noche" class="seccion seccion--noche">
+      <div class="ancho noche">
+        <div class="noche__intro"><h2 data-letras>De noche, combos con copa de sangría</h2><p>Cerramos a las 11&nbsp;pm. Ponemos el fútbol en las pantallas y hay música en vivo en fechas especiales.</p></div>
+        <div class="noche__combos">
+          <div><p class="noche__precio">₡7.250</p><p>Pollo en salsa de hongos, a la plancha o en salsa caribeña.</p></div>
+          <div><p class="noche__precio">₡9.750</p><p>Corvina en salsa de hongos, a la plancha o en salsa caribeña; salmón, camarón jumbo, lomito caribeño, churrasco, arroz Caribbean o arroz con camarón jumbo.</p></div>
+        </div>
+        <p class="noche__nota">Cada combo trae arroz blanco o rice and beans con ensalada; cevichito, sopita de mondongo o mini rondón; y la copa de sangría.</p>
+      </div>
+    </section>
+
+    <section id="menu" class="seccion">
+      <div class="ancho">
+        <div class="menu__intro"><h2 data-letras>El menú completo</h2><p>Los precios no incluyen el 13&nbsp;% de impuesto ni el 10&nbsp;% de servicio.</p></div>
+        <div class="menu__columnas"><!--MENU-->
+        </div>
+      </div>
+    </section>
+
+    <section id="visitanos" class="seccion seccion--coral">
+      <div class="ancho fila">
+        <div class="visitanos__intro">
+          <h2 data-letras>Te esperamos en Guadalupe</h2>
+          <p>Frente al costado norte del Centro Comercial Guadalupe, San José. Todos los días, de 8&nbsp;am a 11&nbsp;pm.</p>
+          <div class="botones"><a class="boton boton--amarillo" href="https://wa.me/50671517588">WhatsApp 7151-7588</a><a class="boton boton--blanco" href="tel:+50640336977">Llamar al 4033-6977</a></div>
+        </div>
+        <dl class="visitanos__datos">
+          <div><dt>Servicio express</dt><dd>Por WhatsApp o teléfono, y en DiDi Food, PedidosYa, Rappi y Uber Eats.</dd></div>
+          <div><dt>Catering</dt><dd>Llevamos la comida caribeña a tu actividad.</dd></div>
+          <div><dt>En el salón</dt><dd>Reservaciones, WiFi, pantallas y bar.</dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/profile.php?id=100075883276883">Restaurante Caribbean Guadalupe</a></dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie"><p>Restaurante Caribbean Guadalupe, desde 2014</p><p>Elaborado por <b>JC Analytics</b></p></footer>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
