@@ -16,7 +16,7 @@ Página única para un restaurante de comida caribeña en Guadalupe, San José.
 - `src/datos/platos.js`: los cuatro platos destacados; `pedido` debe coincidir con el nombre y precio de `menu.js`
 - `src/plantillas.js` y `vite.config.js`: escriben los datos dentro del HTML al servir y compilar (en `<!--MENU-->`, `<!--PLATOS-->` y `<!--LISTA-PLATOS-->`)
 - `src/estilos.css`: colores, medidas y duraciones en `:root`
-- `src/main.js`: arranque, acordeón e índice del menú
+- `src/main.js`: arranque y ventana del menú (abrir, cerrar, índice y acordeón)
 - `src/pedido.js`: pedido desde el menú y los platos destacados, total y mensaje de WhatsApp
 - `src/mesa.js`: platos destacados; se arrastran, se tocan o se escogen de la lista
 - `src/movimiento.js`: preferencia de movimiento reducido y suavizado compartido
@@ -30,9 +30,11 @@ Página única para un restaurante de comida caribeña en Guadalupe, San José.
 - Enlaces externos solo a WhatsApp (50671517588), teléfono (+50640336977) y el Facebook del negocio.
 - Paleta en `:root`: tinta, petróleo, terracota y dorado suave; el cliente pidió evitar colores llamativos. Solo el logo conserva los suyos. Sin fondos crema; los fundidos de la portada ya vienen dentro de `portada-escritorio.webp` y `portada-celular.webp`; no agregar máscaras ni degradados en CSS.
 - La franja de la portada (`PORTADA_FRANJA` en `src/plantillas.js`) lleva nombres y precios iguales a los de `menu.js`, y platos distintos a los de `platos.js`.
+- Las fotos de portada, ejecutivo, sábado, noche y sabores son de banco (Pexels y Unsplash, licencia gratuita con uso comercial), no de platos del restaurante: mantener el aviso "Fotos de referencia" y no ponerles nombre ni precio del menú. Fuentes en `README.md`. Cambiarlas cuando el cliente mande las suyas.
 - Títulos en Fraunces. Texto, botones y todos los precios en Asap, que tiene el signo ₡.
-- El orden cuenta un día: ejecutivo sobre blanco, sábado, noche oscura, menú sobre blanco, contacto en terracota.
-- Escritorio (900 px o más): el inicio mide `100svh` menos la barra, y platos, ejecutivo, sábado, noche y visitanos caben cada una en una pantalla desde una ventana de 1352x632 (portátil de 1366x768 con el navegador abierto). Las medidas de `:root` miran ancho y alto; si se agrega texto, volver a medir.
+- El orden cuenta un día: ejecutivo sobre blanco, sábado, noche oscura, seis fotos sobre petróleo, contacto en terracota.
+- El menú completo es una ventana (`<dialog id="menu">`) y no una sección: solo la abren los enlaces con `data-abrir-menu`. "Atrás", Escape, la × y tocar afuera la cierran.
+- Escritorio (900 px o más): el inicio mide `100svh` menos la barra, y platos, ejecutivo, sábado, noche, sabores y visitanos caben cada una en una pantalla desde una ventana de 1352x632 (portátil de 1366x768 con el navegador abierto). Las medidas de `:root` miran ancho y alto; si se agrega texto, volver a medir.
 - Texto de 16 px o más.
 - Movimiento sobrio: solo las duraciones de `:root` y `SUAVIZADO`. El menú y el pedido no llevan coreografía.
 - El dato de Google va siempre con su fecha.
