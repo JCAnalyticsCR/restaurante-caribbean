@@ -1,10 +1,12 @@
 import { prenderLetras } from './letras.js';
 import { prenderMesa } from './mesa.js';
+import { prenderPedido } from './pedido.js';
 import { quieto, alCambiar } from './movimiento.js';
 
 prenderLetras();
 prenderMesa();
 prenderMenu();
+prenderPedido();
 prenderIsla();
 
 // Acordeón del menú (solo se nota en celular)
@@ -12,12 +14,15 @@ function prenderMenu() {
   const categorias = [...document.querySelectorAll('.categoria')];
   categorias.forEach((c) => {
     c.querySelector('.categoria__boton').addEventListener('click', () => {
+      const antes = c.getBoundingClientRect().top;
       const abrir = !c.classList.contains('es-abierta');
       categorias.forEach((x) => {
         const si = x === c && abrir;
         x.classList.toggle('es-abierta', si);
         x.querySelector('.categoria__boton').setAttribute('aria-expanded', String(si));
       });
+      // Al cerrarse la categoría de arriba, la que se tocó se queda en su sitio.
+      window.scrollBy({ top: c.getBoundingClientRect().top - antes, behavior: 'instant' });
     });
   });
 }

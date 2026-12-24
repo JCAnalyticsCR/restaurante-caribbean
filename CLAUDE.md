@@ -17,6 +17,7 @@ Página de una sola pantalla para un restaurante de comida caribeña en Guadalup
 - `src/plantillas.js` y `vite.config.js`: escriben los datos dentro del HTML al servir y compilar (en `<!--MENU-->`, `<!--PLATOS-->` y `<!--LISTA-PLATOS-->`)
 - `src/estilos.css`: colores y medidas en `:root`
 - `src/main.js`: arranque, acordeón del menú y carga de la isla
+- `src/pedido.js`: pedido desde el menú, total y mensaje de WhatsApp
 - `src/letras.js`: letras que brincan en los títulos `[data-letras]`
 - `src/mesa.js`: mesa giratoria en CSS 3D
 - `src/isla/isla.js`: escena de Three.js, todos los modelos hechos por código

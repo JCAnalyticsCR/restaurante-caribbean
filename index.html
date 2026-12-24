@@ -54,7 +54,7 @@
         <p>En Guadalupe desde 2014. Abrimos todos los días, de 8&nbsp;am a 11&nbsp;pm.</p>
         <div class="botones">
           <a class="boton boton--amarillo" href="https://wa.me/50671517588?text=Hola%2C%20quiero%20reservar%20una%20mesa.">Reservar por WhatsApp</a>
-          <a class="boton boton--blanco" href="#menu">Ver el menú</a>
+          <a class="boton boton--blanco" href="#menu">Ver menú y pedir</a>
         </div>
       </div>
       <div class="heroe__hueco" aria-hidden="true"></div>
@@ -116,7 +116,7 @@
 
     <section id="menu" class="seccion">
       <div class="ancho">
-        <div class="menu__intro"><h2 data-letras>El menú completo</h2><p>Los precios no incluyen el 13&nbsp;% de impuesto ni el 10&nbsp;% de servicio.</p></div>
+        <div class="menu__intro"><h2 data-letras>El menú completo</h2><p>Tocá el + para armar tu pedido y mandalo por WhatsApp. Los precios no incluyen el 13&nbsp;% de impuesto ni el 10&nbsp;% de servicio.</p></div>
         <div class="menu__columnas"><!--MENU-->
         </div>
       </div>
@@ -138,6 +138,23 @@
       </div>
     </section>
   </main>
+
+  <div class="barra-pedido" id="barra-pedido">
+    <p id="barra-pedido-texto" role="status"></p>
+    <button type="button" class="boton boton--amarillo boton--chico" id="barra-pedido-ver">Ver pedido</button>
+  </div>
+  <dialog class="pedido" id="pedido" aria-labelledby="pedido-titulo">
+    <div class="pedido__panel">
+      <div class="pedido__cabeza"><h2 id="pedido-titulo">Tu pedido</h2><button type="button" class="cantidad" id="pedido-cerrar" aria-label="Cerrar el pedido">×</button></div>
+      <ul class="pedido__lista" id="pedido-lista"></ul>
+      <label for="pedido-nota">Detalles (opcional)</label>
+      <textarea id="pedido-nota" rows="2" maxlength="400" placeholder="Sabor del fresco, guarnición o dirección"></textarea>
+      <p class="pedido__total" aria-live="polite"><span>Total</span><b id="pedido-total"></b></p>
+      <p class="pedido__aviso">No incluye el 13&nbsp;% de impuesto ni el 10&nbsp;% de servicio.</p>
+      <a class="boton boton--cafe pedido__enviar" id="pedido-enviar" href="https://wa.me/50671517588">Enviar por WhatsApp</a>
+      <button type="button" class="pedido__vaciar" id="pedido-vaciar">Vaciar pedido</button>
+    </div>
+  </dialog>
 
   <footer class="pie"><p>Restaurante Caribbean Guadalupe, desde 2014</p><p>Elaborado por <b>JC Analytics</b></p></footer>
   <script type="module" src="/src/main.js"></script>
