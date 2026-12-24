@@ -129,10 +129,10 @@ h2 { font-size: var(--t2); line-height: 1.06; letter-spacing: -0.02em; }
 .mesa:active { cursor: grabbing; }
 .mesa__plato { position: absolute; left: 9%; top: 12%; width: 82%; pointer-events: none; }
 .mesa:not(.es-viva) .mesa__plato + .mesa__plato { display: none; }
-.mesa__plato::before { content: ''; position: absolute; left: 14%; right: 14%; bottom: 8%; height: 46%; border-radius: 50%; background: var(--noche); box-shadow: 0 26px 48px 22px var(--noche); opacity: 0.6; }
-.mesa__plato img { position: relative; display: block; width: 100%; }
+.mesa__plato img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radio); box-shadow: 0 24px 56px -12px var(--noche); }
 .platos__lista ul { border-top: 1px solid var(--linea-mar); }
 .platos__lista .botones { margin-top: clamp(16px, 3svh, 28px); }
+.platos__nota { margin-top: 12px; font-size: 16px; color: var(--sobre-mar); }
 .opcion { width: 100%; display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 2px 20px; padding: clamp(9px, 1.7svh, 16px) 0; border: 0; border-bottom: 1px solid var(--linea-mar); background: none; text-align: left; line-height: 1.35; cursor: pointer; transition: color var(--dur); }
 .opcion__nombre { font: 600 var(--t3)/1.2 var(--titulo); letter-spacing: -0.01em; }
 .opcion__precio { font-weight: 600; font-size: calc(var(--t3) - 2px); white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -267,19 +267,37 @@ html:has(dialog[open]) { overflow: hidden; }
 
 /* Visitanos y pie */
 .visitanos { background: var(--terracota); color: #fff; }
-.visitanos__reja { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 48px clamp(48px, 8vw, 128px); }
-.visitanos__intro { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+.visitanos__marco { display: grid; grid-template-columns: minmax(0, 1.36fr) min-content minmax(0, 1fr); overflow: hidden; border: 1px solid var(--dorado); border-radius: var(--radio); }
+.visitanos__intro { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: clamp(14px, 2.6svh, 26px); padding: clamp(24px, 5svh, 64px) clamp(24px, 3vw, 56px); }
 .visitanos__intro h2 { font-size: calc(var(--t2) * 1.25); max-width: 8em; }
 .visitanos__intro p { max-width: 26em; font-size: var(--intro); }
-.visitanos__datos > div { padding: clamp(8px, 1.7svh, 18px) 0; border-bottom: 1px solid #B08074; }
-.visitanos__datos > div:first-child { padding-top: 0; }
-.visitanos__datos > div:last-child { border: 0; padding-bottom: 0; }
-.visitanos__datos dt { font: 600 calc(var(--t3) - 2px)/1.3 var(--titulo); }
-.visitanos__datos a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
-.pie { padding: 24px var(--margen); background: var(--noche); color: var(--sobre-noche); font-size: 16px; }
-.pie__reja { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 40px; }
-.pie b { font-weight: 600; color: #fff; }
+.visitanos__cifras { display: grid; border-left: 1px solid var(--dorado); }
+.visitanos__cifras > div { display: flex; flex-direction: column; justify-content: center; padding: clamp(14px, 2.6svh, 32px) clamp(24px, 2.6vw, 48px); }
+.visitanos__cifras > div + div { border-top: 1px solid var(--dorado); }
+.visitanos__cifras b { display: block; white-space: nowrap; font: 600 calc(var(--t2) * 0.8)/1.25 var(--titulo); letter-spacing: -0.02em; color: #F0D6A6; }
+.visitanos__mapa { display: flex; flex-direction: column; min-height: 0; border-left: 1px solid var(--dorado); }
+.visitanos__mapa iframe { display: block; flex: 1 1 200px; width: 100%; min-height: 200px; border: 0; background: var(--noche-alta); }
+.visitanos__mapa .boton { border-radius: 0; }
+.visitanos__datos { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--dorado); }
+.visitanos__datos > div { padding: clamp(14px, 2.6svh, 30px) clamp(16px, 1.8vw, 28px); }
+.visitanos__datos > div + div { border-left: 1px solid #B08074; }
+.visitanos__datos > div:first-child { padding-left: clamp(24px, 3vw, 56px); }
+.visitanos__datos dt { font: 600 calc(var(--t3) - 1px)/1.3 var(--titulo); }
+.visitanos__datos dd { line-height: 1.4; }
+.visitanos__datos a { display: flex; align-items: center; width: fit-content; min-height: 44px; font-weight: 600; }
+.pie { padding: 20px var(--margen); background: var(--noche); color: var(--sobre-noche); font-size: 16px; }
+.pie__reja { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px; }
+.pie p { display: flex; align-items: center; gap: 14px; }
+.pie__marca img { width: 84px; height: auto; }
+.pie__autor img { width: 36px; height: auto; }
+.pie b { font: 600 20px/1 var(--texto); color: #fff; }
+.pie .pie__autor { gap: 10px; }
 
+@media (min-width: 900px) and (max-width: 1199px) {
+  .visitanos__marco { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .visitanos__cifras { grid-row: 2; grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-left: 0; border-top: 1px solid var(--dorado); }
+  .visitanos__cifras > div + div { border-top: 0; border-left: 1px solid var(--dorado); }
+}
 @media (max-width: 899px) {
   .solo-pc, .barra nav a.solo-pc:not(.boton), .categoria__titulo, .indice { display: none; }
   .heroe { height: auto; min-height: 0; grid-template-rows: none; }
@@ -291,7 +309,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .portada { order: 3; grid-template-columns: minmax(0, 1fr); }
   .portada__plato { padding: 14px 0; border-left: 0; }
   .portada__plato + .portada__plato { border-top: 1px solid var(--linea-noche); }
-  .platos__reja, .ejecutivo__reja, .sabado, .menu__cuerpo, .visitanos__reja { grid-template-columns: minmax(0, 1fr); }
+  .platos__reja, .ejecutivo__reja, .sabado, .menu__cuerpo, .visitanos__marco { grid-template-columns: minmax(0, 1fr); }
   .platos__reja { grid-template-rows: none; gap: 20px; }
   .platos__reja h2, .platos__lista, .mesa { grid-area: auto; }
   .platos__lista { width: 100%; min-width: 0; }
@@ -301,6 +319,13 @@ html:has(dialog[open]) { overflow: hidden; }
   .ejecutivo__foto, .noche__foto { position: static; display: block; width: calc(100% + var(--margen) * 2); max-width: none; margin-inline: calc(var(--margen) * -1); }
   .ejecutivo__foto { order: -1; height: min(78vw, 480px); margin-bottom: 40px; }
   .noche { padding-top: 0; }
+  .visitanos__cifras { border-left: 0; border-top: 1px solid var(--dorado); }
+  .visitanos__mapa { order: -1; border-left: 0; border-top: 1px solid var(--dorado); }
+  .visitanos__intro { order: -2; }
+  .visitanos__mapa iframe { flex: none; height: 280px; }
+  .visitanos__datos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .visitanos__datos > div:nth-child(odd) { border-left: 0; padding-left: 24px; }
+  .visitanos__datos > div:nth-child(n + 3) { border-top: 1px solid #B08074; }
   .noche__foto { height: min(62vw, 440px); object-position: 88% 50%; }
   .noche__intro { min-height: 0; margin: 28px 0 40px; }
   .sabores__fotos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -322,6 +347,9 @@ html:has(dialog[open]) { overflow: hidden; }
 }
 @media (max-width: 699px) {
   .noche__combos { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  .visitanos__datos { grid-template-columns: minmax(0, 1fr); }
+  .visitanos__datos > div, .visitanos__datos > div:first-child { padding: 18px 24px; }
+  .visitanos__datos > div + div { border-left: 0; border-top: 1px solid #B08074; }
   .categoria__lista ul { columns: auto; }
   .mesa { width: calc(100% + 24px); margin-inline: -12px; }
 }

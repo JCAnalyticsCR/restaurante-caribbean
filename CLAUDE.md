@@ -27,10 +27,10 @@ Página única para un restaurante de comida caribeña en Guadalupe, San José.
 - Español de Costa Rica, de vos.
 - No inventar platos, precios, reseñas ni datos. Todo sale de `docs/contenido.md`.
 - Los precios no incluyen 13 % de impuesto ni 10 % de servicio; la aclaración debe verse junto al menú.
-- Enlaces externos solo a WhatsApp (50671517588), teléfono (+50640336977) y el Facebook del negocio.
+- Enlaces externos solo a WhatsApp (50671517588), teléfono (+50640336977), el Facebook del negocio y su ficha de Google Maps (mapa y ruta en `#visitanos`).
 - Paleta en `:root`: tinta, petróleo, terracota y dorado suave; el cliente pidió evitar colores llamativos. Solo el logo conserva los suyos. Sin fondos crema; los fundidos de la portada ya vienen dentro de `portada-escritorio.webp` y `portada-celular.webp`; no agregar máscaras ni degradados en CSS.
 - La franja de la portada (`PORTADA_FRANJA` en `src/plantillas.js`) lleva nombres y precios iguales a los de `menu.js`, y platos distintos a los de `platos.js`.
-- Las fotos de portada, ejecutivo, sábado, noche y sabores son de banco (Pexels y Unsplash, licencia gratuita con uso comercial), no de platos del restaurante: mantener el aviso "Fotos de referencia" y no ponerles nombre ni precio del menú. Fuentes en `README.md`. Cambiarlas cuando el cliente mande las suyas.
+- Las fotos de portada, platos destacados, ejecutivo, sábado, noche y sabores son de banco (Pexels y Unsplash, licencia gratuita con uso comercial), no de platos del restaurante: mantener el aviso "Fotos de referencia" en platos y en sabores. En los platos destacados la foto debe mostrar el mismo tipo de plato que se nombra. No repetir una foto en dos secciones. Fuentes en `README.md`. Cambiarlas cuando el cliente mande las suyas.
 - Títulos en Fraunces. Texto, botones y todos los precios en Asap, que tiene el signo ₡.
 - El orden cuenta un día: ejecutivo sobre blanco, sábado, noche oscura, seis fotos sobre petróleo, contacto en terracota.
 - El menú completo es una ventana (`<dialog id="menu">`) y no una sección: solo la abren los enlaces con `data-abrir-menu`. "Atrás", Escape, la × y tocar afuera la cierran.
@@ -40,4 +40,4 @@ Página única para un restaurante de comida caribeña en Guadalupe, San José.
 - El dato de Google va siempre con su fecha.
 - Respetar `prefers-reduced-motion`.
 - Celular primero: sin scroll horizontal a 360 px y controles táctiles de 44 px o más (con mouse, los + del menú miden 36).
-- El pie lleva "Elaborado por JC Analytics".
+- El pie lleva "Elaborado por" con el logo y el nombre de JC Analytics.

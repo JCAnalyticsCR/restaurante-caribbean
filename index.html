@@ -5,16 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Restaurante Caribbean Guadalupe | Comida caribeña en San José</title>
   <meta name="description" content="Rice and beans, pargo entero, rondón y patty en Guadalupe desde 2014. Todos los días de 8 am a 11 pm. Reservá o pedí express por WhatsApp.">
+  <!-- Tarjeta al compartir el link. Si cambia el dominio, cambiar og:url y las dos imágenes. Si cambia la imagen, usar otro nombre de archivo: WhatsApp guarda la anterior. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Restaurante Caribbean Guadalupe">
+  <meta property="og:locale" content="es_CR">
+  <meta property="og:url" content="https://jcanalyticscr.github.io/restaurante-caribbean/">
+  <meta property="og:title" content="Restaurante Caribbean Guadalupe">
+  <meta property="og:description" content="Rice and beans, pargo entero y rondón en San José. Mirá el menú y pedí por WhatsApp.">
+  <meta property="og:image" content="https://jcanalyticscr.github.io/restaurante-caribbean/img/compartir-caribbean.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="La mejor comida caribeña de Costa Rica. Restaurante Caribbean, Guadalupe">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://jcanalyticscr.github.io/restaurante-caribbean/img/compartir-caribbean.jpg">
   <!-- Vista previa para el cliente: quitar esta línea al publicar en el dominio final -->
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#15202B">
   <link rel="icon" href="/favicon.png">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="es_CR">
-  <meta property="og:title" content="Restaurante Caribbean Guadalupe">
-  <meta property="og:description" content="Donde se come la mejor comida caribeña de Costa Rica.">
-  <!-- Cambiar el dominio si el sitio se publica en otra dirección -->
-  <meta property="og:image" content="https://jcanalyticscr.github.io/restaurante-caribbean/img/compartir.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asap:wght@400..700&family=Fraunces:opsz,wght@9..144,500..700&display=swap">
@@ -74,6 +82,7 @@
         <div class="mesa" id="mesa"><!--PLATOS-->
         </div>
         <div class="platos__lista"><!--LISTA-PLATOS-->
+          <p class="platos__nota">Fotos de referencia.</p>
         </div>
       </div>
     </section>
@@ -94,11 +103,11 @@
           <p class="impuesto">Los precios no incluyen el 13&nbsp;% de impuesto ni el 10&nbsp;% de servicio.</p>
         </div>
       </div>
-      <img class="ejecutivo__foto" src="/img/ejecutivo-rice-and-beans.webp" width="1200" height="1200" loading="lazy" alt="Rice and beans con pollo y plátano maduro">
+      <img class="ejecutivo__foto" src="/img/ejecutivo-pescado.webp" width="1200" height="1200" loading="lazy" alt="Pescado con arroz, patacones y ensalada">
     </section>
 
     <section id="sabado" class="sabado">
-      <img src="/img/sabado-pargo-entero.webp" width="1800" height="1160" loading="lazy" alt="Pescado entero frito con arroz, patacones y ensalada">
+      <img src="/img/sabado-pescado-entero.webp" width="1800" height="1160" loading="lazy" alt="Pescado entero con patacones sobre hoja de plátano">
       <div class="sabado__texto">
         <h2>El sábado, la sopita va por la casa</h2>
         <p>Pedí rice and beans con pescado entero y te servimos de cortesía una sopita de mondongo y un vaso de aguazapo. Solo en el restaurante.</p>
@@ -141,32 +150,39 @@
 
     <section id="sabores" class="seccion sabores">
       <div class="ancho sabores__cabeza">
-        <h2>Pescado, mariscos y patty</h2>
+        <h2>Sabores del Caribe</h2>
         <p>Fotos de referencia. La presentación de cada plato puede variar.</p>
       </div>
       <ul class="sabores__fotos">
         <li><img src="/img/galeria-pescado-limon.webp" width="1200" height="800" loading="lazy" alt="Pescado entero con limón sobre una tabla"></li>
         <li><img src="/img/galeria-mariscos.webp" width="1200" height="800" loading="lazy" alt="Filet de pescado, camarones, aros de calamar y patacones"></li>
-        <li><img src="/img/galeria-pescado-hoja.webp" width="1200" height="800" loading="lazy" alt="Pescado entero con patacones sobre hoja de plátano"></li>
+        <li><img src="/img/galeria-surtido.webp" width="1200" height="800" loading="lazy" alt="Varios platos: patties, pollo, carne en salsa y plátano maduro"></li>
         <li><img src="/img/galeria-pescado-yuca.webp" width="1200" height="800" loading="lazy" alt="Pescado entero con yuca, tomate y cebolla"></li>
-        <li><img src="/img/galeria-patties.webp" width="1200" height="800" loading="lazy" alt="Dos patties en un plato blanco"></li>
-        <li><img src="/img/galeria-pescado-rodajas.webp" width="1200" height="800" loading="lazy" alt="Pescado en rodajas con arroz, patacones y ensalada"></li>
+        <li><img src="/img/galeria-ceviche-camaron.webp" width="1200" height="800" loading="lazy" alt="Ceviche de camarón en un plato hondo"></li>
+        <li><img src="/img/galeria-rice-and-beans.webp" width="1200" height="800" loading="lazy" alt="Rice and beans con pollo en salsa y macarrones"></li>
       </ul>
     </section>
 
     <section id="visitanos" class="seccion visitanos">
-      <div class="ancho visitanos__reja">
+      <div class="ancho visitanos__marco">
         <div class="visitanos__intro">
           <h2>Te esperamos en Guadalupe</h2>
-          <p>Estamos frente al costado norte del Centro Comercial Guadalupe, en San José. Abrimos todos los días, de 8&nbsp;am a&nbsp;11&nbsp;pm.</p>
+          <p>Estamos frente al costado norte del Centro Comercial Guadalupe, en San José.</p>
           <div class="botones"><a class="boton boton--dorado" href="https://wa.me/50671517588"><svg class="icono" aria-hidden="true"><use href="#whatsapp"/></svg>WhatsApp 7151-7588</a><a class="boton boton--linea" href="tel:+50640336977">Llamar al 4033-6977</a></div>
         </div>
+        <dl class="visitanos__cifras">
+          <div><dt>Todos los días</dt><dd><b>8 am a 11 pm</b></dd></div>
+          <div><dt>En Google</dt><dd><b>4,4 estrellas</b> 512 reseñas, al 23 de diciembre de 2026</dd></div>
+        </dl>
+        <div class="visitanos__mapa">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1965!2d-84.064185!3d9.942402!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8fa0e4819a023037%3A0xae527649acdf4eed!2sRestaurante%20Caribbean!5e0!3m2!1ses!2scr" title="Mapa: Restaurante Caribbean, frente al Centro Comercial Guadalupe" loading="lazy" allowfullscreen></iframe>
+          <a class="boton boton--dorado" href="https://www.google.com/maps/dir/?api=1&amp;destination=Restaurante%20Caribbean%2C%20Guadalupe&amp;destination_place_id=ChIJNzACmoHkoI8R7U7frEl2Uq4">Cómo llegar en Google Maps</a>
+        </div>
         <dl class="visitanos__datos">
-          <div><dt>Servicio express</dt><dd>Pedí por WhatsApp o por teléfono. También estamos en DiDi Food, PedidosYa, Rappi y Uber Eats.</dd></div>
+          <div><dt>Servicio express</dt><dd>Por WhatsApp o teléfono. También en DiDi Food, PedidosYa, Rappi y Uber Eats.</dd></div>
           <div><dt>Catering</dt><dd>Llevamos la comida caribeña a tu actividad. <a href="https://wa.me/50671517588?text=Hola%2C%20quiero%20cotizar%20un%20catering.">Pedí una cotización</a></dd></div>
           <div><dt>En el salón</dt><dd>Reservaciones, WiFi, pantallas y bar con cervezas nacionales e importadas.</dd></div>
-          <div><dt>En Google</dt><dd>4,4 estrellas con 512 reseñas, al 23 de diciembre de 2026.</dd></div>
-          <div><dt>Novedades</dt><dd><a href="https://www.facebook.com/profile.php?id=100075883276883">Seguinos en Facebook</a></dd></div>
+          <div><dt>Novedades</dt><dd>Promociones y fechas especiales. <a href="https://www.facebook.com/profile.php?id=100075883276883">Seguinos en Facebook</a></dd></div>
         </dl>
       </div>
     </section>
@@ -201,8 +217,8 @@
 
   <footer class="pie">
     <div class="ancho pie__reja">
-      <p>Restaurante Caribbean Guadalupe, desde 2014</p>
-      <p>Elaborado por <b>JC Analytics</b></p>
+      <p class="pie__marca"><img src="/img/logo-caribbean.webp" width="1185" height="668" loading="lazy" alt=""><span>Restaurante Caribbean Guadalupe, desde 2014</span></p>
+      <p class="pie__autor"><span>Elaborado por</span><img src="/img/logo-jc-analytics.webp" width="162" height="200" loading="lazy" alt=""><b>JC Analytics</b></p>
     </div>
   </footer>
   <script type="module" src="/src/main.js"></script>

@@ -20,7 +20,7 @@ export function prenderMesa() {
 
   const pintar = () => platos.forEach((p, i) => {
     const d = distancia(i, pos), lejos = Math.abs(d);
-    p.style.transform = `translate(${(d * 45).toFixed(2)}%, ${(lejos * -20).toFixed(2)}%) scale(${(1 - 0.42 * Math.min(lejos, 1)).toFixed(3)}) rotate(${(d * 14).toFixed(2)}deg)`;
+    p.style.transform = `translate(${(d * 45).toFixed(2)}%, ${(lejos * -20).toFixed(2)}%) scale(${(1 - 0.42 * Math.min(lejos, 1)).toFixed(3)}) rotate(${(d * 4).toFixed(2)}deg)`;
     p.style.opacity = lejos <= 1 ? (1 - 0.62 * lejos).toFixed(3) : Math.max(0, 0.38 * (2 - lejos)).toFixed(3);
     p.style.zIndex = String(10 - Math.round(lejos * 4));
   });

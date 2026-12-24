@@ -29,13 +29,17 @@ Las fotos de `public/img` que siguen son de banco, con licencia gratuita de Pexe
 
 | Archivo | Fuente |
 |---|---|
-| `portada-escritorio`, `portada-celular`, `compartir` | [Pexels 36857725](https://www.pexels.com/photo/36857725/) |
-| `ejecutivo-rice-and-beans` | [Pexels 27556976](https://www.pexels.com/photo/27556976/) |
-| `sabado-pargo-entero` | [Pexels 5041491](https://www.pexels.com/photo/5041491/) |
+| `portada-escritorio`, `portada-celular`, `compartir-caribbean` | [Pexels 36857725](https://www.pexels.com/photo/36857725/) |
+| `plato-rice-and-beans-pollo` | [Pexels 27556985](https://www.pexels.com/photo/27556985/) |
+| `plato-pargo-entero` | [Pexels 5041491](https://www.pexels.com/photo/5041491/) |
+| `plato-ceviche` | [Pexels 38347627](https://www.pexels.com/photo/38347627/) |
+| `plato-patty` | [Pexels 27556962](https://www.pexels.com/photo/27556962/) |
+| `ejecutivo-pescado` | [Pexels 5041495](https://www.pexels.com/photo/5041495/) |
+| `sabado-pescado-entero` | [Unsplash nOpn-ScYv6A](https://unsplash.com/photos/nOpn-ScYv6A) |
 | `noche-camarones` | [Unsplash NrTyeXC_zG8](https://unsplash.com/photos/NrTyeXC_zG8) |
 | `galeria-pescado-limon` | [Unsplash k2lVXM5z1-o](https://unsplash.com/photos/k2lVXM5z1-o) |
 | `galeria-mariscos` | [Pexels 5041489](https://www.pexels.com/photo/5041489/) |
-| `galeria-pescado-hoja` | [Unsplash nOpn-ScYv6A](https://unsplash.com/photos/nOpn-ScYv6A) |
+| `galeria-surtido` | [Pexels 27556989](https://www.pexels.com/photo/27556989/) |
 | `galeria-pescado-yuca` | [Pexels 29852479](https://www.pexels.com/photo/29852479/) |
-| `galeria-patties` | [Pexels 27556962](https://www.pexels.com/photo/27556962/) |
-| `galeria-pescado-rodajas` | [Pexels 5041495](https://www.pexels.com/photo/5041495/) |
+| `galeria-ceviche-camaron` | [Pexels 32793282](https://www.pexels.com/photo/32793282/) |
+| `galeria-rice-and-beans` | [Unsplash hxVwlrOkP3c](https://unsplash.com/photos/hxVwlrOkP3c) |
