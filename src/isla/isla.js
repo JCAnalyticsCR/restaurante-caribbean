@@ -40,12 +40,12 @@ function montar(canvas, opciones = {}) {
   const amb = entorno(renderer); escena.environment = amb.texture; escena.environmentIntensity = 0.55;
   escena.add(new HemisphereLight('#5A6BB8', '#3A2418', 0.55));
   /* clave: última luz del sol, baja y de lado; contra: el sol mismo, detrás de la isla */
-  const clave = new DirectionalLight('#FFB878', 3.4), contra = new DirectionalLight('#FF7434', 2.8); clave.castShadow = true;
+  const clave = new DirectionalLight('#FFCB9C', 3.3), contra = new DirectionalLight('#F0A070', 2.2); clave.castShadow = true;
   clave.shadow.mapSize.setScalar(poco ? 1024 : 2048); Object.assign(clave.shadow.camera, { left: -4.6, right: 4.6, top: 4.6, bottom: -4.6, near: 1, far: 24 }); clave.shadow.bias = -0.0005; clave.shadow.normalBias = 0.025; clave.shadow.radius = 4;
   escena.add(clave, clave.target, contra, contra.target);
 
   const uT = { value: 0 }, cie = cielo(uT); escena.add(cie);
-  const agua = mar(uT, cie.userData.u, opciones.colorAgua || '#0B5570', poco ? 0.4 : 0.5); escena.add(agua.malla);
+  const agua = mar(uT, cie.userData.u, opciones.colorAgua || '#24424C', poco ? 0.4 : 0.5); escena.add(agua.malla);
 
   /* materiales */
   const M = (o) => material({ vertexColors: true, ...o });

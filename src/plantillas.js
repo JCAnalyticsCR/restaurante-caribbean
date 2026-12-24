@@ -26,7 +26,7 @@ export const listaPlatosHtml = () => `
               <span class="opcion__nombre">${p.nombre}</span> <span class="opcion__precio">₡${p.precio}</span> <span class="opcion__detalle">${p.detalle}</span>
             </button></li>`).join('')}
           </ul>${PLATOS.map((p, i) => `
-          <div class="botones" data-pedir-plato="${i}"${i ? ' hidden' : ''}>${p.pedido.map(([texto, clave]) => `<button type="button" class="boton boton--amarillo" data-pedir="${clave}">${texto}</button>`).join('')}</div>`).join('')}`;
+          <div class="botones" data-pedir-plato="${i}"${i ? ' hidden' : ''}>${p.pedido.map(([texto, clave]) => `<button type="button" class="boton boton--dorado" data-pedir="${clave}">${texto}</button>`).join('')}</div>`).join('')}`;
 
 // Índice de categorías (se ve en escritorio) y el menú, que en celular es un acordeón.
 export const menuHtml = () => `

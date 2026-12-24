@@ -43,7 +43,7 @@ async function prenderIsla() {
     const { montar } = await import('./isla/isla.js');
     const isla = montar(document.getElementById('isla'), {
       quieto: quieto(),
-      colorAgua: '#0B5570', // debe ser igual a --mar para unirse con la sección de abajo
+      colorAgua: '#24424C', // debe ser igual a --mar para unirse con la sección de abajo
       alPerder: () => mostrar(false)
     });
     if (!isla) return; // sin WebGL queda la foto

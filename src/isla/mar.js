@@ -5,13 +5,14 @@ import {
 } from 'three';
 
 const FONDO = -9; // donde el mar se une con el cielo
-const NOCHE = new Color('#14163A');
+const NOCHE = new Color('#15202B');
 
 /* ---------- salida ----------
    El renderer trabaja en lineal y sin tone mapping; cada material hace al final su paso de película (ACES) a sRGB.
    Así el reflejo, que se guarda en lineal, usa los MISMOS programas que la pantalla: se compila la mitad. */
 export const uFinal = { value: 1 };
 const EXPO = 0.95;
+const COLOR = 0.74; // saturación final de toda la escena: 1 es la original, 0 es gris
 const SALIDA = /* glsl */`
   uniform float uFinal;
   vec3 salida(vec3 c){
@@ -20,6 +21,7 @@ const SALIDA = /* glsl */`
     c=mat3(.59719,.07600,.02840,.35458,.90834,.13383,.04823,.01566,.83777)*c;
     c=(c*(c+.0245786)-.000090537)/(c*(.983729*c+.4329510)+.238081);
     c=clamp(mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602)*c,0.,1.);
+    c=mix(vec3(dot(c,vec3(.2126,.7152,.0722))),c,${COLOR});
     return mix(c*12.92,1.055*pow(max(c,vec3(.0031308)),vec3(.41666))-.055,step(vec3(.0031308),c));
   }`;
 const alCompilar = (s) => { s.uniforms.uFinal = uFinal; s.fragmentShader = SALIDA + '\n' + s.fragmentShader.replace('#include <colorspace_fragment>', 'gl_FragColor.rgb=salida(gl_FragColor.rgb);'); };
@@ -58,14 +60,14 @@ const FRAG_CIELO = SALIDA + /* glsl */`
     float e1=.95*exp(-pow(y/(uAbre.y*1.12),2.4))*(.3+.7*lat)*exp(-pow(abs(dx)/(uAbre.x*2.1),4.));
     float e2=exp(-pow(y/(uAbre.y*.78),1.35))*lat;
     float e3=exp(-y/(uAbre.y*.3))*lat*lat;
-    vec3 c=vec3(.085,.03,.12);
-    c=mix(c,vec3(.52,.095,.075),e2);c=mix(c,vec3(1.25,.42,.09),e3*.85);
+    vec3 c=vec3(.05,.042,.07);
+    c=mix(c,vec3(.36,.135,.085),e2);c=mix(c,vec3(.95,.46,.18),e3*.85);
     /* nubes bajas, alargadas */
     float n=fbm(vec2(vP.x*.22+uT*.004,y*1.7)),nb=smoothstep(.47,.74,n)*smoothstep(.25,.9,y)*exp(-pow(y/(uAbre.y*1.15),4.));
-    c=mix(c,mix(vec3(.10,.03,.085),vec3(.95,.27,.10),smoothstep(.75,.5,n)*e2),nb*.8);
+    c=mix(c,mix(vec3(.06,.04,.06),vec3(.68,.31,.17),smoothstep(.75,.5,n)*e2),nb*.8);
     /* halo y sol */
     float R=uSol.z;c+=vec3(.8,.25,.05)*exp(-max(d-R,0.)/(R*.7))*.8*(1.-nb*.5);
-    float s=smoothstep(R+.015,R-.015,d);vec3 cs=mix(vec3(1.5,.34,.035),vec3(2.7,1.22,.13),smoothstep(-.2,1.3,(vP.y-uSol.y)/R+.35));
+    float s=smoothstep(R+.015,R-.015,d);vec3 cs=mix(vec3(1.35,.58,.17),vec3(2.2,1.32,.5),smoothstep(-.2,1.3,(vP.y-uSol.y)/R+.35));
     c=mix(c,cs,s*(1.-.72*nb*smoothstep(.55,.7,n)));
     float a=1.-(1.-e1)*(1.-e2)*(1.-e3);a=max(a,max(s,.9*exp(-max(d-R,0.)/(R*1.1))));
     /* arriba se apaga siempre antes del borde, para unirse con la barra sin corte */
@@ -117,7 +119,7 @@ const FRAG_MAR = SALIDA + /* glsl */`
     c+=vec3(2.6,1.1,.3)*smoothstep(1.36,1.62,g)*cam*mix(.25,1.,lejos);
     /* bruma en la línea del horizonte */
     float lat=exp(-pow(abs(vP.x-uSol.x)/uAbre.x,2.2)),br=smoothstep(-6.6,-9.,vP.z);
-    c=mix(c,mix(vec3(.03,.022,.07),vec3(.72,.19,.07),lat),br*.5);
+    c=mix(c,mix(vec3(.03,.022,.07),vec3(.50,.23,.12),lat),br*.5);
     gl_FragColor=vec4(c,1.);
     gl_FragColor.rgb=salida(gl_FragColor.rgb);
     /* al pie termina en el color exacto de la sección siguiente, ya fuera del tone mapping */
