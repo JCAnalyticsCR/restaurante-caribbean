@@ -5,3 +5,4 @@ dist
 CLAUDE.local.md
 docs/
 .env*
+.playwright-mcp/

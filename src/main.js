@@ -1,9 +1,7 @@
-import { prenderLetras } from './letras.js';
 import { prenderMesa } from './mesa.js';
 import { prenderPedido } from './pedido.js';
 import { quieto, alCambiar } from './movimiento.js';
 
-prenderLetras();
 prenderMesa();
 prenderMenu();
 prenderPedido();
@@ -25,6 +23,13 @@ function prenderMenu() {
       window.scrollBy({ top: c.getBoundingClientRect().top - antes, behavior: 'instant' });
     });
   });
+
+  // Marca en el índice la categoría que se está leyendo.
+  const enlaces = [...document.querySelectorAll('.indice a')];
+  const vista = new IntersectionObserver((lista) => lista.forEach((x) => {
+    if (x.isIntersecting) enlaces.forEach((a) => a.classList.toggle('es-actual', a.hash === `#${x.target.id}`));
+  }), { rootMargin: '-20% 0px -75%' });
+  categorias.forEach((c) => vista.observe(c));
 }
 
 // La isla se descarga aparte: la página ya se lee y se usa mientras llega.
@@ -38,7 +43,7 @@ async function prenderIsla() {
     const { montar } = await import('./isla/isla.js');
     const isla = montar(document.getElementById('isla'), {
       quieto: quieto(),
-      colorAgua: '#25A9E0', // debe ser igual a --celeste para unirse con la sección de abajo
+      colorAgua: '#0B5570', // debe ser igual a --mar para unirse con la sección de abajo
       alPerder: () => mostrar(false)
     });
     if (!isla) return; // sin WebGL queda la foto

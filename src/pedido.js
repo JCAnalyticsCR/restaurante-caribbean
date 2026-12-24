@@ -29,9 +29,16 @@ export function prenderPedido() {
     const boton = document.createElement('button');
     boton.type = 'button';
     boton.className = 'agregar';
+    boton.append(document.createElement('span'));
     boton.addEventListener('click', () => cambiar(clave, 1));
     e.append(boton);
     platos.set(clave, { nombre, precio, boton });
+  });
+  // Los platos destacados suman al mismo pedido.
+  const atajos = [...document.querySelectorAll('[data-pedir]')].filter((b) => platos.has(b.dataset.pedir));
+  atajos.forEach((b) => {
+    b.dataset.texto = b.textContent;
+    b.addEventListener('click', () => cambiar(b.dataset.pedir, 1));
   });
 
   // Dura lo que dure la pestaña: así no se pierde al volver de WhatsApp.
@@ -71,9 +78,13 @@ export function prenderPedido() {
     const l = lineas();
     platos.forEach(({ nombre, precio, boton }, clave) => {
       const n = cantidades.get(clave) || 0;
-      boton.textContent = n || '+';
+      boton.firstChild.textContent = n || '+';
       boton.classList.toggle('agregar--con', n > 0);
       boton.setAttribute('aria-label', `Agregar ${nombre}, ${colones(precio)}${n ? `. Llevás ${n}` : ''}`);
+    });
+    atajos.forEach((b) => {
+      const n = cantidades.get(b.dataset.pedir);
+      b.textContent = b.dataset.texto + (n ? ` (llevás ${n})` : '');
     });
 
     const foco = lista.contains(document.activeElement) ? document.activeElement.dataset.foco : null;
