@@ -156,9 +156,11 @@ h2 { font-size: var(--t2); line-height: 1.06; letter-spacing: -0.02em; }
 
 /* Sábado */
 .sabado { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); background: var(--noche-alta); color: #fff; }
-.sabado > img { display: block; width: 100%; height: clamp(360px, 64svh, 680px); object-fit: cover; }
+.sabado__fotos { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 4px; }
+.sabado__fotos img { display: block; width: 100%; height: clamp(360px, 64svh, 680px); object-fit: cover; }
 .sabado__texto { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 20px; padding: 24px var(--margen) 24px clamp(40px, 5vw, 80px); }
 .sabado__texto p { max-width: 26em; font-size: var(--intro); }
+.sabado .sabado__nota { font-size: 16px; color: var(--sobre-noche); }
 
 /* Noche: la foto ya trae el fundido hacia la tinta */
 .noche { position: relative; background: var(--noche); color: #fff; }
@@ -330,7 +332,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .noche__intro { min-height: 0; margin: 28px 0 40px; }
   .sabores__fotos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sabores__fotos img { height: min(44vw, 340px); }
-  .sabado > img { height: min(66vw, 500px); }
+  .sabado__fotos img { height: min(66vw, 500px); }
   .sabado__texto { padding: 48px var(--margen) 64px; }
   .noche__combos { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
   .noche__incluye { grid-column: 1 / -1; }

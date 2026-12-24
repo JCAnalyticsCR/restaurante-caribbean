@@ -35,7 +35,8 @@ Las fotos de `public/img` que siguen son de banco, con licencia gratuita de Pexe
 | `plato-ceviche` | [Pexels 38347627](https://www.pexels.com/photo/38347627/) |
 | `plato-patty` | [Pexels 27556962](https://www.pexels.com/photo/27556962/) |
 | `ejecutivo-pescado` | [Pexels 5041495](https://www.pexels.com/photo/5041495/) |
-| `sabado-pescado-entero` | [Unsplash nOpn-ScYv6A](https://unsplash.com/photos/nOpn-ScYv6A) |
+| `sabado-sopa-mondongo` | [Unsplash apjyDlT5adw](https://unsplash.com/photos/apjyDlT5adw) |
+| `sabado-aguazapo` | [Pexels 10802278](https://www.pexels.com/photo/10802278/) |
 | `noche-camarones` | [Unsplash NrTyeXC_zG8](https://unsplash.com/photos/NrTyeXC_zG8) |
 | `galeria-pescado-limon` | [Unsplash k2lVXM5z1-o](https://unsplash.com/photos/k2lVXM5z1-o) |
 | `galeria-mariscos` | [Pexels 5041489](https://www.pexels.com/photo/5041489/) |
