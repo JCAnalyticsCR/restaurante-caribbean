@@ -49,9 +49,13 @@
 
   <main>
     <section id="inicio" class="heroe">
-      <!-- La foto se ve mientras carga el 3D y queda como respaldo si no hay WebGL -->
-      <img class="heroe__foto" src="/img/hero-mesa-caribena.webp" alt="Mesa con rice and beans con pollo, patty, plátano maduro y fresco natural">
-      <canvas id="isla" class="heroe__isla" role="img" aria-label="Isla caribeña en 3D al atardecer, servida en un plato sobre el mar, con la palabra Caribbean al frente."></canvas>
+      <div class="heroe__foto">
+        <picture>
+          <source srcset="/img/portada-escritorio.webp" media="(min-width: 900px)">
+          <source srcset="/img/portada-celular.webp" media="(max-width: 899px)">
+          <img src="/img/hero-mesa-caribena.webp" width="1800" height="1352" fetchpriority="high" alt="Mesa con rice and beans con pollo, patty, plátano maduro y fresco natural">
+        </picture>
+      </div>
       <div class="heroe__texto">
         <h1>Donde se come la mejor comida caribeña de Costa Rica</h1>
         <p>Rice and beans, pargo entero y rondón en Guadalupe desde 2014. Todos los días, de 8&nbsp;am a&nbsp;11&nbsp;pm.</p>
@@ -60,11 +64,7 @@
           <a class="boton boton--linea" href="#menu">Ver el menú</a>
         </div>
       </div>
-      <div class="heroe__hueco" aria-hidden="true"></div>
-      <div class="heroe__pie" id="controles" hidden>
-        <p>Arrastrá para girar la isla</p>
-        <button type="button" class="boton boton--linea boton--chico" id="pausa">Pausar</button>
-      </div>
+      <!--PLATOS-PORTADA-->
     </section>
 
     <section id="platos" class="seccion platos">

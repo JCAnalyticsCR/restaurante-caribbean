@@ -1,6 +1,6 @@
 # Restaurante Caribbean Guadalupe
 
-Landing con una isla 3D interactiva, hecha con Vite, Three.js y JavaScript sin framework.
+Landing hecha con Vite y JavaScript sin framework.
 
 ## Abrir el proyecto
 Requiere Node 20.19 o superior.

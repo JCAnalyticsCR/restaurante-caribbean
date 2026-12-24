@@ -28,6 +28,14 @@ export const listaPlatosHtml = () => `
           </ul>${PLATOS.map((p, i) => `
           <div class="botones" data-pedir-plato="${i}"${i ? ' hidden' : ''}>${p.pedido.map(([texto, clave]) => `<button type="button" class="boton boton--dorado" data-pedir="${clave}">${texto}</button>`).join('')}</div>`).join('')}`;
 
+// Franja inferior del hero: tres platos de carta, distintos a los cuatro de la mesa.
+// Sin fotos: el diseño es tipográfico, como un menú impreso.
+const PORTADA_FRANJA = [['Lomito caribeño', '7.200'], ['Rondón', '5.100'], ['Combo Caribbean', '4.950']];
+
+export const portadaHtml = () => `<div class="portada">${PORTADA_FRANJA.map(([nombre, precio], i) => `
+        <div class="portada__plato"><p id="portada-${i}"><span class="portada__nombre">${nombre}</span> <span class="portada__precio">₡${precio}</span></p><button type="button" class="boton boton--linea boton--chico" data-corto data-pedir="${nombre}|${precio.replace('.', '')}" aria-describedby="portada-${i}">Agregar</button></div>`).join('')}
+      </div>`;
+
 // Índice de categorías (se ve en escritorio) y el menú, que en celular es un acordeón.
 export const menuHtml = () => `
           <nav class="indice" aria-label="Categorías del menú"><ul>${MENU.map(([nombre], i) => `<li><a href="#categoria-${i}">${nombre}</a></li>`).join('')}</ul></nav>

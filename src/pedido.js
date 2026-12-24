@@ -84,7 +84,7 @@ export function prenderPedido() {
     });
     atajos.forEach((b) => {
       const n = cantidades.get(b.dataset.pedir);
-      b.textContent = b.dataset.texto + (n ? ` (llevás ${n})` : '');
+      b.textContent = b.dataset.texto + (n ? ('corto' in b.dataset ? ` (${n})` : ` (llevás ${n})`) : '');
     });
 
     const foco = lista.contains(document.activeElement) ? document.activeElement.dataset.foco : null;
