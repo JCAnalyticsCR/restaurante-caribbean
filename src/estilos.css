@@ -293,7 +293,8 @@ html:has(dialog[open]) { overflow: hidden; }
 .pie__marca img { width: 84px; height: auto; }
 .pie__autor img { width: 36px; height: auto; }
 .pie b { font: 600 20px/1 var(--texto); color: #fff; }
-.pie .pie__autor { gap: 10px; }
+.pie .pie__autor { display: flex; align-items: center; min-height: 44px; gap: 10px; color: inherit; text-decoration: none; }
+.pie__autor:hover b { text-decoration: underline; text-underline-offset: 4px; }
 
 @media (min-width: 900px) and (max-width: 1199px) {
   .visitanos__marco { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
